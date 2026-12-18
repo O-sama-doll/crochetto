@@ -9,6 +9,8 @@
   };
   window.Store = store;
 
+  if (cfg.google) $$('[data-google]').forEach(n => { n.hidden = false; });
+
   // menu
   const menu = $('.menu'), nav = $('.top nav');
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
