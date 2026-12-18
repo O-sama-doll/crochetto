@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://o-sama-doll.github.io/crochetto/sitemap.xml
