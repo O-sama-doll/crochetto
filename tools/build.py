@@ -8,7 +8,7 @@ YT, PIN, VIDEO = 'https://www.youtube.com/@learncrochetto', 'https://www.pintere
 VTITLE = 'How to crochet a Christmas tree keychain'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = html.escape
-VER = hashlib.sha1(b''.join(f.read_bytes() for d in ('js', 'css') for f in sorted((ROOT / d).iterdir()))).hexdigest()[:8]   # makes browsers fetch changed files
+VER = hashlib.sha1(b''.join(f.read_bytes() for d in ('js', 'css') for f in sorted((ROOT / d).iterdir()) if f.is_file())).hexdigest()[:8]   # makes browsers fetch changed files
 
 P = json.loads((ROOT / 'tools/patterns.json').read_text())
 S = json.loads((ROOT / 'tools/stitches.json').read_text())
@@ -16,7 +16,7 @@ S = json.loads((ROOT / 'tools/stitches.json').read_text())
 if ADSENSE:  # Google does not publish a fixed list of ad hosts, so ads need a wider policy
     CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' https: data:; connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
 else:
-    CSP = "default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://www.gstatic.com; frame-src https://www.youtube-nocookie.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'"
+    CSP = "default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://www.youtube-nocookie.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'"
 NAV = [('patterns.html', 'Patterns'), ('stitches.html', 'Stitches'), ('picture-to-stitches.html', 'Picture to stitches'), ('news.html', 'Posts and videos'), ('about.html', 'About us'), ('contact.html', 'Contact us')]
 urls = []
 MOD = ('account.js', 'posts.js', 'admin.js')   # loaded as modules

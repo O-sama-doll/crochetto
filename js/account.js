@@ -1,5 +1,5 @@
 /* Sign up, sign in and the contact form. Passwords go straight to Firebase Authentication; this site never stores them. */
-const cfg = window.CROCHETTO.firebase, V = 'https://www.gstatic.com/firebasejs/13.5.1/';
+const cfg = window.CROCHETTO.firebase, V = './firebase/';
 const $ = s => document.querySelector(s);
 const say = (el, text, ok) => { el.textContent = text; el.className = 'status ' + (ok ? 'ok' : 'bad'); };
 const MSG = {
