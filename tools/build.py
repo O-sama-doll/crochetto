@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Writes every page of the Crochetto website. Run: python3 tools/build.py
 Change words, patterns or settings here, run it again, and upload the folder."""
-import json, pathlib, html, os
+import json, pathlib, html, os, re, hashlib
 SITE = os.environ.get('SITE_URL', 'https://o-sama-doll.github.io/crochetto/')   # public address, ending in /
 ADSENSE = os.environ.get('ADSENSE', '')                              # e.g. ca-pub-1234567890123456 after approval
 YT, PIN, VIDEO = 'https://www.youtube.com/@learncrochetto', 'https://www.pinterest.com/crochettoworld/', 'pHBYBn7c-aY'
 VTITLE = 'How to crochet a Christmas tree keychain'
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 e = html.escape
+VER = hashlib.sha1(b''.join(f.read_bytes() for d in ('js', 'css') for f in sorted((ROOT / d).iterdir()))).hexdigest()[:8]   # makes browsers fetch changed files
 
 P = json.loads((ROOT / 'tools/patterns.json').read_text())
 S = json.loads((ROOT / 'tools/stitches.json').read_text())
@@ -65,6 +66,7 @@ def page(path, title, desc, body, scripts=(), img='img/share.jpg', index=True, l
 </body>
 </html>
 '''
+    doc = re.sub(r'(src|href)="([^":]*(?:js|css)/[\w-]+\.(?:js|css))"', lambda m: f'{m[1]}="{m[2]}?v={VER}"', doc)
     f = ROOT / path; f.parent.mkdir(exist_ok=True); f.write_text(doc)
 
 AD = '<aside class="ad wrap" hidden aria-label="Advertisement"><small>Advertisement</small></aside>'
