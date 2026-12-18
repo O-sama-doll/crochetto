@@ -2,7 +2,7 @@
 """Writes every page of the Crochetto website. Run: python3 tools/build.py
 Change words, patterns or settings here, run it again, and upload the folder."""
 import json, pathlib, html, os, re, hashlib
-SITE = os.environ.get('SITE_URL', 'https://o-sama-doll.github.io/crochetto/')   # public address, ending in /
+SITE = os.environ.get('SITE_URL', 'https://crochetto.github.io/')   # public address, ending in /
 ADSENSE = os.environ.get('ADSENSE', '')                              # e.g. ca-pub-1234567890123456 after approval
 YT, PIN, VIDEO = 'https://www.youtube.com/@learncrochetto', 'https://www.pinterest.com/crochettoworld/', 'pHBYBn7c-aY'
 VTITLE = 'How to crochet a Christmas tree keychain'

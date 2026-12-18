@@ -9,7 +9,7 @@ A free, static website. Hosted on GitHub Pages, with accounts, messages and post
 
 **Switch on accounts, messages and the dashboard**
 1. Create a Firebase project on the Spark plan. Do not add a billing account.
-2. Authentication: turn on Google and Email/Password. Set the password policy to at least 10 characters. Under Settings, add `o-sama-doll.github.io` to the authorized domains.
+2. Authentication: turn on Google and Email/Password. Set the password policy to at least 10 characters. Under Settings, add `crochetto.github.io` to the authorized domains.
 3. Firestore: create a database in production mode and publish the contents of `firestore.rules`.
 4. Add a web app and copy its config into `firebase:` in `js/config.js`.
 5. Open `admin.html`, sign in with Google and copy the user ID it shows. In Firestore, create a collection `admins` with a document whose ID is that user ID.
